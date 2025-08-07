@@ -77,10 +77,10 @@ function Header({ children }) {
     </StyledHeader>
   );
 }
-function Row({ children }) {
+function Row({ children, ...props }) {
   const { columns } = useContext(TableContext);
   return (
-    <StyledRow role="row" $columns={columns}>
+    <StyledRow role="row" $columns={columns} {...props}>
       {children}
     </StyledRow>
   );

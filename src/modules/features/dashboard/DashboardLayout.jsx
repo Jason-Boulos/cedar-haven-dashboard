@@ -8,13 +8,13 @@ import SalesChart from "./SalesChart";
 import DurationChart from "./DurationChart";
 import TodayActivity from "../check-in-out/TodayActivity";
 import RevenueAnalytics from "../../../analytics/RevenueAnalytics";
-import GuestAnalytics from "../../../analytics/GuestAnalytics";
-import PerformanceMetrics from "../../../analytics/PerformanceMetrics";
+
+import VIPGuestTracker from "../../../analytics/TopCustomer";
 
 const StyledDashboardLayout = styled.div`
   display: grid;
   grid-template-columns: 1fr 1fr 1fr 1fr;
-  grid-template-rows: auto auto 34rem auto 34rem 34rem;
+  grid-template-rows: auto auto auto auto auto auto;
   gap: 2.4rem;
 `;
 
@@ -37,13 +37,8 @@ function DashboardLayout() {
       <DurationChart confirmedStays={confirmedStays} />
       <SalesChart bookings={bookings} numDays={numDays} />
       <RevenueAnalytics bookings={bookings} cabins={cabins} />
-      <GuestAnalytics bookings={bookings} numDays={numDays} />
-      <PerformanceMetrics 
-        bookings={bookings} 
-        confirmedStays={confirmedStays} 
-        cabins={cabins} 
-        numDays={numDays} 
-      />
+
+      <VIPGuestTracker bookings={bookings} confirmedStays={confirmedStays} />
     </StyledDashboardLayout>
   );
 }

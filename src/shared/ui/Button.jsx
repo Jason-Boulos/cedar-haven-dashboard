@@ -39,11 +39,11 @@ const variations = {
     }
   `,
   danger: css`
-    color: var(--color-red-100);
-    background-color: var(--color-red-700);
+    color: #eef2ff;
+    background-color: var(--color-error-500);
 
     &:hover {
-      background-color: var(--color-red-800);
+      background-color: var(--color-error-800);
     }
   `,
 };
@@ -54,11 +54,11 @@ const Button = styled.button`
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 
   ${(props) => {
-    const size = props.size || 'medium';
+    const size = props.size || "medium";
     return sizes[size];
   }}
   ${(props) => {
-    const variation = props.variation || 'primary';
+    const variation = props.variation || "primary";
     return variations[variation];
   }}
 `;

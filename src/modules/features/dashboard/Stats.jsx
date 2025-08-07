@@ -28,7 +28,10 @@ function Stats({ bookings, confirmedStays, numDays, cabinCount }) {
   // num checked in nights / all available nights (num days * num cabins)
 
   // 5. Total guests
-  const totalGuests = bookings.reduce((acc, cur) => acc + cur.numGuests, 0);
+  const totalGuests = bookings.reduce(
+    (acc, cur) => acc + (cur.numGuests ?? 0),
+    0
+  );
 
   // 6. Average rating (placeholder)
   const avgRating = 4.8;

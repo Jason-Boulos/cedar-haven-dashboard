@@ -7,7 +7,7 @@ const StyledLogo = styled.div`
 `;
 
 const Img = styled.img`
-  height: 6rem;
+  height: 24rem;
   width: auto;
 
   transition: all 0.3s ease;

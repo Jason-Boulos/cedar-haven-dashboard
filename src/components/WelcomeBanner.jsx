@@ -3,7 +3,11 @@ import { useUser } from "../modules/authentication/useUser";
 import { format } from "date-fns";
 
 const StyledWelcomeBanner = styled.div`
-  background: linear-gradient(135deg, var(--color-brand-600) 0%, var(--color-brand-700) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-brand-600) 0%,
+    var(--color-brand-700) 100%
+  );
   border-radius: 1.2rem;
   padding: 3.2rem;
   color: white;
@@ -12,7 +16,7 @@ const StyledWelcomeBanner = styled.div`
   margin-bottom: 2.4rem;
 
   &::before {
-    content: '';
+    content: "";
     position: absolute;
     top: 0;
     left: 0;
@@ -58,7 +62,7 @@ const WelcomeText = styled.div`
     h1 {
       font-size: 2rem;
     }
-    
+
     p {
       font-size: 1.4rem;
     }
@@ -67,13 +71,13 @@ const WelcomeText = styled.div`
 
 const DateDisplay = styled.div`
   text-align: right;
-  
+
   .date {
     font-size: 1.8rem;
     font-weight: 600;
     margin-bottom: 0.4rem;
   }
-  
+
   .time {
     font-size: 1.4rem;
     opacity: 0.8;
@@ -81,11 +85,11 @@ const DateDisplay = styled.div`
 
   @media (max-width: 768px) {
     text-align: center;
-    
+
     .date {
       font-size: 1.6rem;
     }
-    
+
     .time {
       font-size: 1.2rem;
     }
@@ -100,16 +104,16 @@ function WelcomeBanner() {
     <StyledWelcomeBanner>
       <BannerContent>
         <WelcomeText>
-          <h1>Welcome back, {user?.user_metadata?.fullName || 'Manager'}! 👋</h1>
+          <h1>Welcome back, {user?.user_metadata?.fullName || "Manager"}!</h1>
           <p>Here's what's happening at The Cedar Haven today</p>
         </WelcomeText>
         <DateDisplay>
-          <div className="date">{format(currentDate, 'EEEE, MMMM do')}</div>
-          <div className="time">{format(currentDate, 'h:mm a')}</div>
+          <div className="date">{format(currentDate, "EEEE, MMMM do")}</div>
+          <div className="time">{format(currentDate, "h:mm a")}</div>
         </DateDisplay>
       </BannerContent>
     </StyledWelcomeBanner>
   );
 }
 
-export default WelcomeBanner; 
+export default WelcomeBanner;
