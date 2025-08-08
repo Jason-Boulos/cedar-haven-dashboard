@@ -206,6 +206,16 @@ const GlobalStyles = createGlobalStyle`
     --color-orange-500: #f97316;
     --color-orange-600: #ea580c;
     --color-orange-700: #c2410c;
+     --color-blue-100: #dbeafe;
+  --color-blue-700: #1d4ed8;
+  
+  /* Green colors for checked-in */
+  --color-green-100: #dcfce7;
+  --color-green-700: #15803d;
+  
+  /* Silver/Gray colors for checked-out */
+  --color-silver-100: #f1f5f9;
+  --color-silver-700: #334155;
     
     /* UI Elements - Optimized for glassmorphism and charts */
     --backdrop-color: rgba(0, 0, 0, 0.8);

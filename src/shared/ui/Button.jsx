@@ -22,11 +22,22 @@ const sizes = {
 
 const variations = {
   primary: css`
+    /* Light mode */
     color: #eef2ff;
-    background-color: #4f46e5;
+    background-color: var(--color-brand-600);
 
     &:hover {
-      background-color: #4338ca;
+      background-color: var(--color-brand-700);
+    }
+
+    /* Dark mode override */
+    .dark-mode & {
+      color: #eef2ff;
+      background-color: #4f46e5;
+
+      &:hover {
+        background-color: #4338ca;
+      }
     }
   `,
   secondary: css`

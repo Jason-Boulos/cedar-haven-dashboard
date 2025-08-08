@@ -4,7 +4,6 @@ import {
   HiOutlineCalendarDays,
   HiOutlineChartBar,
   HiOutlineUsers,
-  HiOutlineStar,
   HiOutlineClock,
   HiOutlineArrowTrendingUp,
 } from "react-icons/hi2";
@@ -32,9 +31,6 @@ function Stats({ bookings, confirmedStays, numDays, cabinCount }) {
     (acc, cur) => acc + (cur.numGuests ?? 0),
     0
   );
-
-  // 6. Average rating (placeholder)
-  const avgRating = 4.8;
 
   // 7. Average stay duration
   const avgStayDuration =
@@ -79,12 +75,7 @@ function Stats({ bookings, confirmedStays, numDays, cabinCount }) {
         icon={<HiOutlineUsers />}
         value={totalGuests}
       />
-      <Stat
-        title="Avg Rating"
-        color="orange"
-        icon={<HiOutlineStar />}
-        value={avgRating}
-      />
+
       <Stat
         title="Avg Stay"
         color="pink"

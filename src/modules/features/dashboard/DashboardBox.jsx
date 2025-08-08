@@ -1,28 +1,26 @@
 import styled from "styled-components";
 
 const DashboardBox = styled.div`
-  /* Box */
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--color-grey-100);
-  border-radius: 1.2rem;
-  box-shadow: var(--shadow-sm);
-
-  padding: 2.4rem;
-
+  background: var(--color-grey-0);
+  border: 1px solid var(--color-grey-200);
+  border-radius: 0.8rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  padding: 2rem 2.2rem;
   display: flex;
   flex-direction: column;
-  gap: 2.4rem;
-  transition: all 0.3s ease;
+  gap: 1.8rem;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 
   &:hover {
-    box-shadow: var(--shadow-md);
-    transform: translateY(-2px);
+    transform: translateY(-3px) scale(1.01);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
   }
 
-  @media (max-width: 768px) {
-    padding: 1.6rem;
-    gap: 1.6rem;
+  .dark-mode & {
+    background: rgba(30, 37, 50, 0.9);
+    border: 1px solid var(--color-grey-700);
   }
 `;
 

@@ -57,7 +57,9 @@ function Sidebar() {
       <SidebarContent>
         <Logo />
         <MainNav />
-        <SidebarFooter></SidebarFooter>
+        <SidebarFooter>
+          <Uploader />
+        </SidebarFooter>
       </SidebarContent>
     </StyledSidebar>
   );

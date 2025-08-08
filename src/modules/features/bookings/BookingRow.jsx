@@ -26,8 +26,18 @@ import { useDeleteBooking } from "./useDeleteBooking";
 const Cabin = styled.div`
   font-size: 1.6rem;
   font-weight: 600;
-  color: var(--color-grey-600);
+  color: var(--color-grey-700);
   font-family: "Sono";
+  letter-spacing: 0.5px;
+
+  /* Slight hover effect */
+  transition:
+    transform 0.2s ease,
+    color 0.2s ease;
+  ${Table.Row}:hover & {
+    transform: translateX(2px);
+    color: var(--color-brand-600);
+  }
 `;
 
 const Stacked = styled.div`
@@ -37,6 +47,7 @@ const Stacked = styled.div`
 
   & span:first-child {
     font-weight: 500;
+    color: var(--color-grey-700);
   }
 
   & span:last-child {
@@ -47,7 +58,13 @@ const Stacked = styled.div`
 
 const Amount = styled.div`
   font-family: "Sono";
-  font-weight: 500;
+  font-weight: 600;
+  color: var(--color-brand-700);
+
+  /* Soft background badge style */
+  background: var(--color-brand-50);
+  padding: 0.2rem 0.6rem;
+  border-radius: 0.4rem;
 `;
 
 function BookingRow({ booking }) {
@@ -56,11 +73,9 @@ function BookingRow({ booking }) {
   const navigate = useNavigate();
   const {
     id: bookingId,
-
     startDate,
     endDate,
     numNights,
-
     totalPrice,
     status,
     guests,
@@ -71,10 +86,11 @@ function BookingRow({ booking }) {
   const email = guests?.email || "No email";
   const cabinName = cabins?.name || "Unknown Cabin";
 
+  // Updated to use colors that exist in your CSS
   const statusToTagName = {
-    unconfirmed: "blue",
-    "checked-in": "green",
-    "checked-out": "silver",
+    unconfirmed: "primary", // Uses --color-primary-100/700 (blue-ish)
+    "checked-in": "success", // Uses --color-success-100/700 (green)
+    "checked-out": "grey", // Uses --color-grey-100/700 (neutral)
   };
 
   return (

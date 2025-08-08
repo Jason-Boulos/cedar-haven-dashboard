@@ -35,8 +35,8 @@ function DashboardLayout() {
       />
       <TodayActivity />
       <DurationChart confirmedStays={confirmedStays} />
-      <SalesChart bookings={bookings} numDays={numDays} />
       <RevenueAnalytics bookings={bookings} cabins={cabins} />
+      <SalesChart bookings={bookings} numDays={numDays} />
 
       <VIPGuestTracker bookings={bookings} confirmedStays={confirmedStays} />
     </StyledDashboardLayout>
